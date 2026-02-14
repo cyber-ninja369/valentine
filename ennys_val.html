@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Enny ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            height: 100vh;
+            font-family: Georgia, serif;
+            overflow: hidden;
+            cursor: default;
+            background: linear-gradient(135deg, #6a0d4d, #c2185b);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Stars & sparkles */
+        
+        .stars,
+        .sparkles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+        }
+        
+        .star,
+        .spark {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: .7;
+        }
+        
+        .spark {
+            width: 1px;
+            height: 1px;
+            opacity: .4;
+            animation: twinkle 2s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% {
+                opacity: .2;
+            }
+            50% {
+                opacity: .6;
+            }
+            100% {
+                opacity: .2;
+            }
+        }
+        /* Moon glow */
+        
+        .moon {
+            position: fixed;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 255, 255, .3), transparent 70%);
+            filter: blur(100px);
+            z-index: -2;
+        }
+        /* Card container */
+        
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            padding: 30px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        /* Envelope */
+        
+        .envelope {
+            width: 160px;
+            height: 100px;
+            margin: 20px auto;
+            position: relative;
+            cursor: pointer;
+            filter: drop-shadow(0 0 25px #ff7eb9);
+        }
+        
+        .env-body {
+            width: 100%;
+            height: 100%;
+            background: #ff7eb9;
+            border-radius: 8px;
+        }
+        
+        .env-flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff3b88;
+            clip-path: polygon(0 0, 100% 0, 50% 65%);
+            transform-origin: top;
+            transition: transform .8s ease;
+        }
+        
+        .envelope.open .env-flap {
+            transform: rotateX(180deg)
+        }
+        /* Message */
+        
+        .message {
+            max-width: 100%;
+            margin-top: 15px;
+            min-height: 140px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            color: #fff;
+            text-shadow: 0 0 16px #fff;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        .message.show {
+            opacity: 1;
+        }
+        /* Shooting star */
+        
+        .shooting {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: white;
+            top: 25%;
+            left: -10px;
+            box-shadow: 0 0 15px white;
+            animation: shoot 1.5s linear forwards;
+        }
+        
+        @keyframes shoot {
+            to {
+                transform: translate(120vw, 40vh);
+                opacity: 0
+            }
+        }
+        /* Falling hearts */
+        
+        .heart {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            pointer-events: none;
+            background-image: url('https://i.ibb.co/3Rc3rVv/red-heart.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 0;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 6px #ff69b4);
+        }
+        /* Combined animation for falling hearts */
+        
+        @keyframes fallHeart {
+            0% {
+                transform: translateY(-50px) translateX(0px) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) translateX(15px) rotate(180deg) scale(1);
+            }
+            80% {
+                transform: translateY(90vh) translateX(-10px) rotate(300deg) scale(1.1);
+            }
+            100% {
+                transform: translateY(110vh) translateX(0px) rotate(360deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+        /* Sparkle effect for bottom pop */
+        
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 8px #fff);
+            opacity: 0;
+            pointer-events: none;
+            animation: pop 0.6s forwards;
+        }
+        
+        @keyframes pop {
+            0% {
+                opacity: 1;
+                transform: scale(0.5);
+            }
+            50% {
+                transform: scale(1.5);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+        /* Glowing header */
+        
+        h2 {
+            text-shadow: 0 0 12px #fff, 0 0 24px #ff3b88, 0 0 36px #ff69b4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="moon" id="moon"></div>
+
+    <!-- Card -->
+    <div class="card">
+        <h2>To My Dearest Enny ❤️</h2>
+        <div class="envelope" id="envelope">
+            <div class="env-flap"></div>
+            <div class="env-body"></div>
+        </div>
+        <div style="opacity:.6;font-size:14px;text-shadow:0 0 4px #fff;">Click the envelope 💌</div>
+        <div class="message" id="message"></div>
+    </div>
+
+    <audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+    <script>
+        // Stars & sparkles
+        for (let i = 0; i < 80; i++) {
+            const s = document.createElement("div");
+            s.className = "star";
+            s.style.left = Math.random() * 100 + "%";
+            s.style.top = Math.random() * 100 + "%";
+            s.dataset.speed = (Math.random() * 0.3 + 0.1);
+            document.getElementById("stars").appendChild(s);
+        }
+        for (let i = 0; i < 50; i++) {
+            const sp = document.createElement("div");
+            sp.className = "spark";
+            sp.style.left = Math.random() * 100 + "%";
+            sp.style.top = Math.random() * 100 + "%";
+            sp.style.animationDuration = (Math.random() * 2 + 1.5) + "s";
+            document.getElementById("sparkles").appendChild(sp);
+        }
+
+        // Parallax
+        document.addEventListener("mousemove", e => {
+            const mx = (e.clientX / window.innerWidth - 0.5) * 30;
+            const my = (e.clientY / window.innerHeight - 0.5) * 30;
+            document.querySelectorAll(".star").forEach(s => {
+                const sp = parseFloat(s.dataset.speed);
+                s.style.transform = `translate(${mx*sp}px,${my*sp}px)`;
+            });
+            document.getElementById("moon").style.transform = `translateX(calc(-50% + ${mx/2}px)) translateY(${my/2}px)`;
+        });
+
+        // Elements
+        const envelope = document.getElementById("envelope");
+        const message = document.getElementById("message");
+        const music = document.getElementById("music");
+        let opened = false;
+
+        // Message paragraphs
+        const paragraphs = [
+            "Enny, I don't even know where to begin. You mean the world to me, more than words could ever express. Your sweetness, your kindness, the way you light up every room you walk into… you make everything better just by being you.",
+            "I want you to know how deeply I appreciate your support. You've stood by me through it all, even when I haven't been able to give you back all that you deserve. That never goes unnoticed, and it never will. Your patience and love humble me every single day.",
+            "You deserve the world, Enny, and I promise to spend every day trying to be worthy of the love you give so freely. Thank you for choosing me. Thank you for being you. 💕",
+            "I love you so much, Enny ♥"
+        ];
+
+        // Envelope click
+        envelope.addEventListener("click", () => {
+            if (opened) return;
+            opened = true;
+            envelope.classList.add("open");
+            message.classList.add("show");
+            music.volume = 0.2;
+            music.play();
+            startHeartFall();
+            typeWriterParagraphs(paragraphs, message, 25);
+        });
+
+        // Typewriter
+        function typeWriterParagraphs(paragraphs, container, speed) {
+            let pIndex = 0;
+
+            function typeParagraph() {
+                if (pIndex >= paragraphs.length) {
+                    return;
+                }
+                const pTag = document.createElement("p");
+                container.appendChild(pTag);
+                let text = paragraphs[pIndex];
+                let i = 0;
+
+                function typeChar() {
+                    if (i < text.length) {
+                        pTag.innerHTML += text.charAt(i);
+                        i++;
+                        setTimeout(typeChar, speed);
+                    } else {
+                        pIndex++;
+                        setTimeout(typeParagraph, speed);
+                    }
+                }
+                typeChar();
+            }
+            typeParagraph();
+        }
+
+        // Falling hearts with sparkle pop
+        function startHeartFall() {
+            const heartInterval = setInterval(() => {
+                const h = document.createElement("div");
+                h.className = "heart";
+                h.style.left = Math.random() * 100 + "%";
+                const size = 20 + Math.random() * 25;
+                h.style.width = size + "px";
+                h.style.height = size + "px";
+                const duration = Math.random() * 5 + 5;
+                h.style.animation = `fallHeart ${duration}s linear forwards`;
+                document.body.appendChild(h);
+
+                // Sparkle when reaching bottom
+                setTimeout(() => {
+                    const sparkle = document.createElement("div");
+                    sparkle.className = "sparkle";
+                    sparkle.style.left = h.style.left;
+                    sparkle.style.top = "92vh";
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 600);
+                }, duration * 1000 * 0.95); // near bottom
+
+                setTimeout(() => h.remove(), duration * 1000 + 500);
+            }, 300);
+        }
+
+        // Shooting star occasionally
+        setInterval(() => {
+            const star = document.createElement("div");
+            star.className = "shooting";
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 1500);
+        }, 8000);
+    </script>
+</body>
+
+</html>
